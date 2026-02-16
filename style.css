@@ -1,0 +1,89 @@
+:root {
+    --primary: #2e7d32;
+    --primary-light: #4caf50;
+    --accent: #0288d1;
+    --danger: #e53935;
+    --text: #333;
+    --bg: #f5f5f5;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: white;
+    width: 95%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+header .logo { font-size: 3.5rem; margin-bottom: 10px; }
+h1 { color: var(--primary); margin: 0; font-size: 1.8rem; }
+#status-text { color: #777; font-size: 0.95rem; margin-bottom: 20px; }
+
+#webcam-container, #image-preview-container {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    border: 4px solid #eee;
+    overflow: hidden;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#webcam-container canvas, #image-preview {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+
+#label-container {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#label-container div {
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    border-left: 6px solid #ddd;
+    text-align: left;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    transition: 0.3s;
+}
+
+.button-group { display: flex; flex-direction: column; gap: 10px; }
+
+button, .btn-import {
+    border: none;
+    padding: 15px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Kanit', sans-serif;
+}
+
+.btn-start { background: var(--primary); color: white; }
+.btn-import { background: var(--accent); color: white; display: block; }
+.btn-back { background: var(--danger); color: white; width: 100%; }
+
+button:hover, .btn-import:hover { opacity: 0.9; transform: translateY(-2px); }

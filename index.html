@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoseCare AI - วิเคราะห์ใบกุหลาบ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <header>
+            <div class="logo">🌹</div>
+            <h1>RoseCare AI</h1>
+            <p id="status-text">Image Classifier</p>
+        </header>
+
+        <main>
+            <div id="webcam-container">
+                <div class="placeholder-text">Camera View Here</div>
+            </div>
+
+            <div id="image-preview-container" style="display: none;">
+                <img id="image-preview" src="#" alt="Preview">
+            </div>
+
+            <div id="label-container"></div>
+        </main>
+
+        <footer>
+            <div class="button-group">
+                <button type="button" class="btn-start" id="btn-start" onclick="init()">
+                    📷 Open Camera
+                </button>
+                
+                <label for="image-upload" class="btn-import" id="label-import">
+                    📂 Open From Computer
+                    <input type="file" id="image-upload" accept="image/*" onchange="predictImage(event)" style="display: none;">
+                </label>
+                
+                <button type="button" class="btn-back" id="btn-back" onclick="stopAll()" style="display: none;">
+                    🔙 Back
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
